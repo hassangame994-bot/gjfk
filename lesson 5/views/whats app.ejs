@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ديسكورد - تسجيل الدخول</title>
+    <style>
+        /* إعادة تعيين الخطوط والتنسيقات الأساسية بأسلوب ديسكورد */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "gg sans", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #313338; /* لون خلفية ديسكورد الرئيسية */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* حاوية الكارت الرئيسي - مطابقة لديسكورد */
+        .login-container {
+            background-color: #2b2d31; /* لون البطاقة الداكن في ديسكورد */
+            width: 100%;
+            max-width: 480px;
+            padding: 32px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px 0 rgba(0, 0, 0, 0.2), 0 4px 4px 0 rgba(0, 0, 0, 0.13);
+            text-align: center;
+        }
+
+        /* شعار وعناوين الصفحة */
+        .brand-title {
+            color: #f2f3f5; /* اللون الأبيض المائل للمعان */
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .brand-subtitle {
+            color: #b5bac1; /* اللون الرمادي المساعد */
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* تنسيق استمارات الإدخال */
+        .input-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        /* التسميات التوضيحية (Labels) بأسلوب ديسكورد الصغير والعريض */
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            color: #b5bac1;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* حقول الإدخال الداكنة بالكامل */
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            color: #dbdee1;
+            border: none;
+            border-radius: 4px;
+            outline: none;
+            background-color: #1e1f22; /* لون حقل الإدخال في ديسكورد */
+            transition: border 0.1s ease;
+        }
+
+        /* تغيير لون النص المؤقت */
+        .input-group input::placeholder {
+            color: #87898c;
+            font-size: 14px;
+        }
+
+        /* زر الإرسال باللون البنفسجي الشهير (Blurple) */
+        .submit-btn {
+            width: 100%;
+            background-color: #5865f2; /* لون ديسكورد الرسمي */
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background-color 0.1s ease;
+            margin-top: 4px;
+        }
+
+        .submit-btn:hover {
+            background-color: #4752c4; /* اللون عند تمرير الماوس */
+        }
+
+        .submit-btn:active {
+            background-color: #3c45a5; /* اللون عند الضغط */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1 class="brand-title">مرحباً بعودتك!</h1>
+        <p class="brand-subtitle">يسعدنا رؤيتك مجدداً!</p>
+
+        <form action="/users" method="post" onsubmit="saveNme()">
+            
+            <div class="input-group">
+                <label for="name">اسم المجموعة</label>
+                <input type="text" id="name" name="name"  placeholder="أدخل اسم المجموعة هنا ....">
+            </div>
+
+            <div class="input-group">
+                <label for="email">اسم المستخدم</label>
+                <input type="text" id="email" name="email"  placeholder="اكتب اسمك">
+            </div>
+            
+            <input type="hidden" id="user_name" name="user_name" value="">
+            
+            <button type="submit" class="submit-btn">متابعة</button>
+            <button type="submit" class="submit-btn" onclick="skip()">تخطي</button>
+
+        </form>
+        
+    </div>
+
+    <script>
+        function saveNme(){
+            let name = document.getElementById("email").value;
+            window.localStorage.setItem("user_name", name);
+            document.getElementById("user_name").value = window.localStorage.getItem("user_name");
+        }
+        function skip(){
+            window.localStorage.setItem("user_name", "مجهول");
+            document.getElementById("user_name").value = window.localStorage.getItem("user_name");
+            document.getElementById("email").value = window.localStorage.getItem("user_name");
+            document.getElementById("name").value = window.localStorage.getItem("user_name");
+
+        }
+    </script>
+</body>
+</html>

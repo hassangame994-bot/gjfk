@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>غرفة المحادثة - ديسكورد</title>
+    <style>
+        /* إعدادات الخطوط والألوان الرسمية لديسكورد */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "gg sans", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #1e1f22; /* الخلفية الخارجية العميقة */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #dbdee1;
+        }
+
+        /* حاوية المحادثة الرئيسية بأسلوب ديسكورد */
+        .chat-container {
+            width: 100%;
+            max-width: 650px;
+            height: 90vh;
+            background: #313338; /* لون خلفية شاشة الدردشة في ديسكورد */
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #2b2d31;
+        }
+
+        /* رأس الصفحة (Header) */
+        .chat-header {
+            background: #313338;
+            color: #f2f3f5;
+            padding: 14px 16px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #2b2d31;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .chat-header::before {
+            content: "#"; /* علامة القنوات الشهيرة في ديسكورد */
+            color: #80848e;
+            font-size: 1.3rem;
+            font-weight: 400;
+        }
+
+        /* منطقة عرض الرسائل */
+        .messages-area {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background-color: #313338;
+        }
+
+        /* تخصيص شريط التمرير (Scrollbar) المظلم */
+        .messages-area::-webkit-scrollbar {
+            width: 8px;
+        }
+        .messages-area::-webkit-scrollbar-track {
+            background: #2b2d31;
+        }
+        .messages-area::-webkit-scrollbar-thumb {
+            background: #1a1b1e;
+            border-radius: 4px;
+        }
+
+        /* هيكلة الرسائل بأسلوب ديسكورد المعتمد على الأسطر وقوائم المستخدمين */
+        .message-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 2px 4px;
+            transition: background-color 0.1s ease;
+        }
+
+        .message-group:hover {
+            background-color: #2e3035; /* تأثير خفيف عند تمرير الماوس */
+        }
+
+        /* الأفاتار الافتراضي للمرسل */
+        .avatar-placeholder {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #5865f2; /* لون ديسكورد الأساسي */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .message-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 100%;
+        }
+
+        /* اسم المستخدم فوق الرسالة مباشرة */
+        .user-name {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #f2f3f5; /* أبيض ناصع للأسماء */
+            cursor: pointer;
+        }
+
+        .user-name:hover {
+            text-decoration: underline;
+        }
+
+        /* نص الرسالة المستلهم من ديسكورد */
+        .message-text {
+            color: #dbdee1; /* اللون الرمادي الفاتح المريح للعين للرسائل */
+            font-size: 0.95rem;
+            line-height: 1.375;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        /* حاوية صندوق الإدخال في الأسفل */
+        .form-container {
+            padding: 0 16px 24px 16px;
+            background: #313338;
+        }
+
+        .message-form {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* حقل الكتابة المدمج الداكن */
+        .message-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.95rem;
+            background-color: #383a40; /* لون الحقل الرسمي */
+            color: #dbdee1;
+            transition: background-color 0.2s ease;
+        }
+
+        .message-input::placeholder {
+            color: #87898c;
+        }
+
+        /* زر الإرسال البنفسجي المبهج (Blurple) */
+        .send-button {
+            background: #5865f2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+
+        .send-button:hover {
+            background: #4752c4;
+        }
+
+        .send-button:active {
+            background: #3c45a5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chat-container">
+        <div class="chat-header">غرفة الدردشة الرئيسية</div>
+        
+        <div class="messages-area">
+            <% for(let i = 0; i < all_message.messages.length; i++) { %>
+
+                <div class="message-group">
+                    <div class="avatar-placeholder">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5-4-8-4z"/></svg>
+                    </div>
+                    <div class="message-details">
+                        <span class="user-name"><%= all_message.users[i] %></span>
+                        <div class="message-text"><%= all_message.messages[i] %></div>
+                    </div>
+                </div>
+
+            <% } %>
+        </div>
+
+        <div class="form-container">
+            <form action="/chats/<%=chat_id%>" method="post" class="message-form">
+                <input type="text" name="new_message" class="message-input" placeholder="اكتب رسالة في #غرفة-الدردشة..." required autocomplete="off">
+                <input type="hidden" id="user_name" name="user_name">
+                <button class="send-button" type="submit">إرسال</button>
+            </form>
+        </div>
+    </div>
+
+<script>
+    document.getElementById("user_name").value = localStorage.getItem("user_name");
+    setInterval(()=>{
+        location.reload()
+    }, 15000)
+</script>
+</body>
+</html>
